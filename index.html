@@ -1,0 +1,169 @@
+<style>
+  * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #010C2F;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column; /* coloca logo em cima e texto embaixo */
+    align-items: center;    /* centraliza horizontalmente */
+    justify-content: center;
+    gap: 12px;              /* espaço entre logo e texto */
+    margin-top: 50px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+
+  header img {
+    height: 90px;
+    width: auto;
+}
+
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 80%;
+    max-width: 900px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 25px 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  .card img {
+    height: 60px;
+    margin-bottom: 12px;
+    object-fit: contain;
+}
+
+
+
+  .card h2 {
+    font-size: 1.2rem;
+    margin: 0;
+    text-align: center;
+  }
+
+  /* Footer fixado */
+  .footer {
+    margin-top: auto;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-align: center;
+    width: 100%;
+  }
+
+  .card {
+  position: relative; /* importante p/ tooltip */
+}
+
+.card::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 110%; /* fica acima do botão */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+      width: 90%;
+    }
+  }
+</style>
+
+<body>
+
+  <header>
+    <img src="logo_crescer_vendas.png">    
+    <h1>COCKPIT EXECUTIVO - INDICADORES</b></h1>
+  </header>
+
+
+  <div class="grid">
+  <a class="card" href="https://app.powerbi.com/reportEmbed?reportId=68f04ff5-acb9-4f47-bde7-4b30a9ffe76c&autoAuth=true&ctid=b46938cb-b9d6-4e4f-8790-a738d02f23f4" data-tooltip="Indicadores Consolidados de todas as empresas" target="_blank">
+    <img src="grupo_arantes.png">
+  </a>
+
+  <a class="card" href="https://app.powerbi.com/reportEmbed?reportId=3f18c0cc-ef6a-402c-8224-dda991dba203&autoAuth=true&ctid=b46938cb-b9d6-4e4f-8790-a738d02f23f4" data-tooltip="Indicadores J. Arantes" target="_blank">
+    <img src="j_arantes.png">
+  </a>
+
+  <a class="card" href="https://app.powerbi.com/reportEmbed?reportId=5f8b1cdf-ebdc-49fa-8dd4-bfe7278ff583&autoAuth=true&ctid=b46938cb-b9d6-4e4f-8790-a738d02f23f4" data-tooltip="Indicadores Chok Distribuidora" target="_blank">
+    <img src="chok_distribuidora.png">
+  </a>
+
+  <a class="card" href="https://app.powerbi.com/reportEmbed?reportId=68f04ff5-acb9-4f47-bde7-4b30a9ffe76c&autoAuth=true&ctid=b46938cb-b9d6-4e4f-8790-a738d02f23f4" data-tooltip="Indicadores G4 Distribuidora" target="_blank">
+    <img src="g4_distribuidora.png">
+  </a>
+
+  <a class="card" href="https://app.powerbi.com/reportEmbed?reportId=6ca9c8a7-7a56-4649-bf39-08e3b5bfde35&autoAuth=true&ctid=b46938cb-b9d6-4e4f-8790-a738d02f23f4" data-tooltip="Indicadores Chokdoce" target="_blank">
+    <img src="chokdoce.png">
+  </a>
+
+  <a class="card" href="https://app.powerbi.com/reportEmbed?reportId=68f04ff5-acb9-4f47-bde7-4b30a9ffe76c&autoAuth=true&ctid=b46938cb-b9d6-4e4f-8790-a738d02f23f4" data-tooltip="Indicadores Chok Agro" target="_blank">
+    <img src="chok_agro.png">
+  </a>
+</div>
+
+
+  <div class="footer">© Nous Tecnologia e Consultoria • Atualizado automaticamente</div>
+
+</body>
